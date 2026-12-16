@@ -22,3 +22,4 @@ double ddot(int *n, double *a, double *b)
    }
    return result;
 }
+

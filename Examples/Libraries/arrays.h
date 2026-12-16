@@ -71,7 +71,7 @@ void print_2d_double(int *n, int *m, double **A)
    {
       for (int j = 0; j < *m; j++)
       {
-         printf(" %4.2f ", A[i][j]);
+         printf(" %6.1f ", A[i][j]);
       }
       printf("\n");
    }
@@ -103,18 +103,18 @@ void print_1d_int(int *n, int *a)
    printf("\n");
 }
 
-
 // Initialize a random matrix  with elements from [-1:1]
-void init_random_matrix(int seed,int *n, int *m, double **A)
+void init_random_matrix(int seed, int *n, int *m, double **A)
 {
-   if (seed > 0){
-      init_genrand(seed); 
+   if (seed > 0)
+   {
+      init_genrand(seed);
    }
    for (int i = 0; i < *n; i++)
    {
       for (int j = 0; j < *m; j++)
       {
-         A[i][j] = 2.0*genrand_real1()-1.0;
+         A[i][j] = 2.0 * genrand_real1() - 1.0;
       }
    }
 }
@@ -122,11 +122,43 @@ void init_random_matrix(int seed,int *n, int *m, double **A)
 // Initialize a random vector  with elements from [-1:1]
 void init_random_vector(int seed, int *n, double *a)
 {
-   if (seed > 0){
-      init_genrand(seed); 
-   } 
+   if (seed > 0)
+   {
+      init_genrand(seed);
+   }
    for (int i = 0; i < *n; i++)
    {
-      a[i] = 2.0*genrand_real1()-1.0;
+      a[i] = 2.0 * genrand_real1() - 1.0;
+   }
+}
+
+// Generate a test Symmetric Positive Definite (SPD) matrix
+void generate_spd_matrix(int seed, int *n, double **A)
+{
+   if (seed > 0)
+   {
+      init_genrand(seed);
+   }
+   for (int i = 0; i < *n; i++)
+   {
+      for (int j = 0; j < *n; j++)
+      {
+         A[i][j] = (double)genrand_real1() - 0.5;
+      }
+   }
+   for (int i = 0; i < *n; i++)
+   {
+      double row_sum = 0.0;
+      for (int j = 0; j < *n; j++)
+      {
+         if (i != j)
+         {
+            double sym_val = 0.5 * (A[i][j] + A[j][i]);
+            A[i][j] = sym_val;
+            A[j][i] = sym_val;
+            row_sum += fabs(sym_val);
+         }
+      }
+      A[i][i] = row_sum + 10.0;
    }
 }
